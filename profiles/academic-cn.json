@@ -1,0 +1,37 @@
+{
+  "cn": "SimSun",
+  "latin": "Times New Roman",
+  "headings": {
+    "title": [
+      18,
+      0,
+      6
+    ],
+    "heading 1": [
+      14,
+      12,
+      6
+    ],
+    "heading 2": [
+      12,
+      6,
+      3
+    ],
+    "heading 3": [
+      12,
+      3,
+      0
+    ]
+  },
+  "sizes": {
+    "cell": 10.5,
+    "headercell": 10.5,
+    "footer": 10.5,
+    "caption": 10.5,
+    "note": 10.5,
+    "reference": 10.5,
+    "subtitle": 11,
+    "empty": 1
+  },
+  "long_title_spacing_twips": -14
+}

@@ -1,0 +1,10 @@
+.private/
+__pycache__/
+*.pyc
+~$*
+*.pdf
+.venv/
+.env
+*.zip
+RELEASE_READINESS.md
+.DS_Store
