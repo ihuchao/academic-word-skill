@@ -33,5 +33,22 @@
     "subtitle": 11,
     "empty": 1
   },
-  "long_title_spacing_twips": -14
+  "long_title_spacing_twips": -14,
+  "body": 12,
+  "indent": 2,
+  "line": 1.5,
+  "page": [
+    11906,
+    16838
+  ],
+  "margins": {
+    "left": 1440,
+    "right": 1440,
+    "top": 1440,
+    "bottom": 1440
+  },
+  "link": {
+    "color": "000000",
+    "underline": "single"
+  }
 }

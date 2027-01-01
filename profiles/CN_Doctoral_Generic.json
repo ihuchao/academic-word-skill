@@ -1,0 +1,22 @@
+{
+  "thesis": true,
+  "label": "博士学位论文",
+  "cover": [
+    "author",
+    "discipline",
+    "advisor",
+    "committee",
+    "date"
+  ],
+  "back": [
+    "appendix",
+    "outputs",
+    "thanks"
+  ],
+  "front": [
+    "symbols"
+  ],
+  "margins": {
+    "left": 1814
+  }
+}

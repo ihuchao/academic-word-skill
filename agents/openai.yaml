@@ -1,4 +1,4 @@
 interface:
   display_name: "Academic Word Skill"
-  short_description: "Create, normalize and inspect academic Word documents"
+  short_description: "Format DOCX theses, equations and links · v0.2.0"
   default_prompt: "Use $academic-word-skill to format this DOCX with Academic-CN and verify the result."

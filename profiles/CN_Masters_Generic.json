@@ -1,0 +1,12 @@
+{
+  "thesis": true,
+  "label": "硕士学位论文",
+  "back": [
+    "appendix",
+    "thanks",
+    "outputs"
+  ],
+  "margins": {
+    "left": 1701
+  }
+}

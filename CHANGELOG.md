@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0
+
+- Style native links and field results. Audit privacy risks locally with two optional cleanup scopes.
+- Compose editable OMML and script runs, with numbered fields and cross-references.
+- Add four generic thesis profiles, editable templates and examples, plus reviewed school settings.
+- Verify Word rendering, content invariants and repeat normalization.
+
 ## v0.1.0
 
 Initial public release of Academic Word Skill.

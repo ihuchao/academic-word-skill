@@ -1,0 +1,21 @@
+{
+  "title": "隔点取样与均值",
+  "notice": "虚构课堂练习",
+  "metadata": {"author": "示例作者", "course": "统计入门", "date": "示例日期"},
+  "abstracts": {
+    "zh": {"text": "比较四个数的均值与隔点取样结果。", "keywords": "均值，抽样"},
+    "en": {"text": "A four-value sampling exercise.", "keywords": "mean, sampling"}
+  },
+  "symbols": ["μ 为均值。"],
+  "blocks": [
+    {"heading": "方法"},
+    {"text": "构造序列 1、2、3、4。奇数位与偶数位各保留两个值。"},
+    {"equation": ["μ=",{"frac":["1","n"]},{"sum":["i=1","n",{"sub":["x","i"]}]}]},
+    {"heading": "结果"},
+    {"runs":["按式（",{"field":"REF eq1","text":"1"},"），两组均值分别为 2 和 3。"]}
+  ],
+  "references": [["链接格式示例：",{"text":"DOI Handbook","url":"10.1000/182"}]],
+  "appendix": ["四个数的均值为 2.5。"],
+  "thanks": ["教学示例。"],
+  "outputs": ["无实际成果。"]
+}

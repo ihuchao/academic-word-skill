@@ -1,0 +1,16 @@
+{
+  "thesis": true,
+  "label": "课程论文",
+  "cover": [
+    "author",
+    "course",
+    "date"
+  ],
+  "abstracts": [
+    "zh"
+  ],
+  "numbering": "decimal",
+  "depth": 2,
+  "header": "课程论文",
+  "back": []
+}

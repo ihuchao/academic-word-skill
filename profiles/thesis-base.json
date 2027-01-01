@@ -1,0 +1,32 @@
+{
+  "cover": [
+    "author",
+    "department",
+    "advisor",
+    "date"
+  ],
+  "abstracts": [
+    "zh",
+    "en"
+  ],
+  "toc": true,
+  "depth": 3,
+  "numbering": "chapter",
+  "labels": {
+    "figure": "图",
+    "table": "表"
+  },
+  "equations": true,
+  "reference": "numeric",
+  "header": "学位论文",
+  "footer": "",
+  "front_format": "lowerRoman",
+  "main_format": "decimal",
+  "back": [
+    "appendix",
+    "thanks"
+  ],
+  "sizes": {
+    "reference": 11
+  }
+}

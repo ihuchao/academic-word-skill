@@ -4,70 +4,66 @@
 
 适用于科研报告、项目申请书和正式技术文档。使用结构化输入新建文档，或在已有 DOCX 的 XML 上调整排版并另存副本。[English](README.md)
 
-## 前后对比
+## 原稿与排版结果
 
-同一份公开示例由 Microsoft Word 实际渲染。左侧是原稿，右侧是 normalize 输出。
+以下为原有脱敏公开示例的 Word 实际渲染。
 
-![首页](assets/before-after-overview.png)
+![Before and after](assets/before-after-overview.png)
 
-![相同比例的章节和表格](assets/before-after-details.png)
+![Details](assets/before-after-details.png)
 
-## 为什么使用这个技能
+## v0.2.0 · 学术排版与内容保护
 
-标题颜色、字号和字体可能同时来自样式与直接格式。智能体先判断标题、图注和来源，脚本按同一套规则处理。保留角色映射后，可重复执行并检查文字与结构。
+默认使用 A4、宋体与 Times New Roman、黑色原生标题和三线表或细网格表。按段落角色规范化已有 DOCX，保留图表、字段与引用。优先遵循正式模板。
 
-## 主要功能
+### 链接与隐私
 
-- 支持原生标题和手写编号，保留图像和正文顺序。
-- 结果表可用三线表，长文本比较表可用细网格。
-- 审计段落、样式、颜色和媒体哈希。支持保留指定颜色。
-- 正式模板优先。formal_template 开关按原样复制，不自动迁移复杂模板。
+[下载链接样张](examples/features/urls.docx)。链接标签与目标可分别指定。隐私审计区分正常引用、跟踪参数和会话地址。默认只读，报告含原文，请留在本地。
 
-## 安装
+![Word links](assets/urls.png)
 
-Windows PowerShell、Python 3.12 和 Git。建议使用独立 Python 环境。
+### 原生数学排版
+
+[下载数学样张](examples/features/math.docx)。上下标、分式、根式、矩阵、积分及交叉引用可在 Word 中编辑。
+
+![Word 公式](assets/math.png)
+
+### 学生论文
+
+下列通用模板均可编辑，不代表任何学校的正式要求。样例使用虚构教学数据。自定义规则见 [配置指南](references/v02.md)。
+
+|类型|通用模板|完整样例|
+|---|---|---|
+|本科|[DOCX](templates/CN_Undergraduate_Generic-template.docx)|[DOCX](examples/theses/CN_Undergraduate_Generic.docx)|
+|硕士|[DOCX](templates/CN_Masters_Generic-template.docx)|[DOCX](examples/theses/CN_Masters_Generic.docx)|
+|博士|[DOCX](templates/CN_Doctoral_Generic-template.docx)|[DOCX](examples/theses/CN_Doctoral_Generic.docx)|
+|课程论文|[DOCX](templates/CN_Course_Paper-template.docx)|[DOCX](examples/theses/CN_Course_Paper.docx)|
+
+![Word thesis pages](assets/theses.png)
+
+## 安装和调用
+
+在独立 Python 3.12 环境中执行。安装程序拒绝覆盖现有目录，升级前先将旧版备份到技能目录之外。也可下载 [安装包](https://github.com/ihuchao/academic-word-skill/releases/tag/v0.2.0)。
 
 ```powershell
-git clone --branch v0.1.0 https://github.com/ihuchao/academic-word-skill.git
+git clone --branch v0.2.0 https://github.com/ihuchao/academic-word-skill.git
 cd academic-word-skill
 python -m pip install -r requirements.txt
 .\scripts\install.ps1
-```
-
-安装脚本遇到已有目录会退出。更新前请先备份并核对本地更改，在目标位置空出后再安装。[发布包](https://github.com/ihuchao/academic-word-skill/releases/tag/v0.1.0) 解压后执行最后两行即可。精简包不含示例、预览及测试，完整演示请用仓库。Codex 用户技能路径为 `~/.agents/skills`。如果当前会话还没识别，请新开会话并指定已安装依赖的 Python。
-
-## 快速开始
-
-```text
-$academic-word-skill
-使用 academic-word-skill 将这份 Word 按照默认学术排版规范进行优化，保留全部原始内容，并另存为新版本。
-```
-
-## 默认规范
-
-[Academic-CN](profiles/academic-cn.json) 使用 A4、四边 2.54 cm 页边距、宋体与 Times New Roman、黑色标题、正文 12 pt、两端对齐、首行两字符和 1.5 倍行距。字体需自行安装。
-
-## 新建、规范化与审计
-
-从完整仓库根目录运行，输出文件名不能已存在。
-
-```powershell
-python scripts/academic.py create examples/blocks.json created.docx
+python scripts/academic.py create examples/blocks.json report.docx
+python scripts/academic.py audit report.docx audit.json
 python scripts/academic.py normalize examples/research-report-before.docx formatted.docx --plan examples/plan.json
-python scripts/academic.py audit formatted.docx audit.json
+python scripts/academic.py thesis examples/thesis.json course.docx --profile CN_Course_Paper
 python -m unittest discover -s tests -v
 ```
 
-[段落角色](examples/plan.json) 从 0 编号，包含表格段落。源文件内容变动后请重新审计。审计 JSON 含正文，勿公开。详见[工作流](references/workflow.md)。
+在新 Codex 会话中输入：
 
-## 示例
+```text
+$academic-word-skill
+请按照本科毕业论文模板规范化这份 Word，保留全部正文、参考文献、公式及上下标，并完成实际渲染检查。
+```
 
-下载[原稿](examples/research-report-before.docx)和[排版稿](examples/research-report-after.docx)。桌面操作情境和引用条目仅供演示。
+Word 实际渲染覆盖四份模板、四份论文样例及链接和数学样张。CLI 本身不启动 Word。对可信文件更新目录和域后检查分页。复杂校版、修订、浮动对象仍需人工复核。未经授权不要清理隐私信息。详见[流程](references/workflow.md)。
 
-## 验证与限制
-
-Windows 测试核对文字、表格、插图、标题及重复排版。示例已用 Word 导出 PDF 逐页检查。CLI 不会自动启动 Word。用户需另行导出并核对分页、字体、题注、页眉页脚和表格。审计提示需结合继承样式判断。修订、浮动对象、复杂域、嵌套表格及横竖混排需人工核验。工具不负责匿名化。其他系统及智能体尚未实测。
-
-## 许可
-
-[MIT](LICENSE)。依赖单独安装，未捆绑其他技能代码或字体。
+[MIT](LICENSE) · python-docx + lxml · No fonts bundled.

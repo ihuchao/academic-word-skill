@@ -1,0 +1,10 @@
+{
+  "thesis": true,
+  "label": "本科毕业论文",
+  "cover": [
+    "author",
+    "major",
+    "advisor",
+    "date"
+  ]
+}
